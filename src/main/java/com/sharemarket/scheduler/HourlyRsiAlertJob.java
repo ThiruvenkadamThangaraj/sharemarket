@@ -67,11 +67,6 @@ public class HourlyRsiAlertJob {
 
     // ── Scheduled entry point ─────────────────────────────────────────────────
 
-    @Scheduled(cron = "${crypto.alert.scheduler.cron:0 1 0/4 * * *}", zone = "UTC")
-    public void runCryptoRsiCheck() {
-        runRsiCheck(cryptoAlertSymbols, "Crypto", INTERVAL_4H, RANGE_3MO);
-    }
-
     @Scheduled(cron = "${stock.alert.scheduler.cron:0 1 10,14 * * MON-FRI}", zone = "America/New_York")
     public void runStockRsiCheck() {
         runRsiCheck(stockAlertSymbols, "Stock", INTERVAL_4H, RANGE_3MO);

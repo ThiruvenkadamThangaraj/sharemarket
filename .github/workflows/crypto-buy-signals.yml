@@ -1,10 +1,6 @@
 name: Crypto Buy Signals
 
 on:
-  # Send the crypto report every four hours. GitHub Actions cron uses UTC.
-  schedule:
-    - cron: '1 */4 * * *'
-
   workflow_dispatch:
 
 jobs:

@@ -44,8 +44,6 @@ public class AlertStartupRunner implements ApplicationRunner {
             if (forceSend) {
                 log.info("Forced one-shot run requested — sending the combined watchlist report now");
                 hourlyRsiAlertJob.runDailyWatchlistCheck();
-            } else if (utcNow.getHour() % 4 == 0) {
-                hourlyRsiAlertJob.runCryptoRsiCheck();
             }
 
             boolean weekday = easternNow.getDayOfWeek().compareTo(DayOfWeek.MONDAY) >= 0
