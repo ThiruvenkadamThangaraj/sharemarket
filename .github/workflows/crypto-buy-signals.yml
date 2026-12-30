@@ -1,6 +1,9 @@
 name: Crypto Buy Signals
 
 on:
+  # 7 PM Eastern is 23:00 UTC in daylight time and 00:00 UTC in standard time.
+  schedule:
+    - cron: '0 0,23 * * *'
   workflow_dispatch:
 
 jobs:
@@ -9,10 +12,21 @@ jobs:
     timeout-minutes: 10
 
     steps:
+      - name: Check Eastern schedule
+        id: schedule
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(TZ=America/New_York date +%H)" != "19" ]; then
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "due=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout repository
+        if: steps.schedule.outputs.due == 'true'
         uses: actions/checkout@v5
 
       - name: Set up Java 17
+        if: steps.schedule.outputs.due == 'true'
         uses: actions/setup-java@v5
         with:
           java-version: '17'
@@ -20,9 +34,11 @@ jobs:
           cache: maven
 
       - name: Build crypto buy-signals jar
+        if: steps.schedule.outputs.due == 'true'
         run: mvn package -q -DskipTests -f crypto-buy-signals-service/pom.xml
 
       - name: Run crypto buy-signals report
+        if: steps.schedule.outputs.due == 'true'
         env:
           GMAIL_USER:          ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD:  ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -30,6 +46,7 @@ jobs:
         run: |
           java \
             -Dcrypto.run-on-startup=true \
+            -Dcrypto.framework.interval=1d \
             -Dspring.mail.username="${GMAIL_USER}" \
             -Dspring.mail.password="${GMAIL_APP_PASSWORD}" \
             -Dalert.email.to="${ALERT_EMAIL_TO}" \

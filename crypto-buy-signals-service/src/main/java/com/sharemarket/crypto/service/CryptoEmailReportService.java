@@ -157,7 +157,7 @@ public class CryptoEmailReportService {
             .append(" symbol(s) in WAIT.</p>");
 
         sb.append("<hr/><p style='font-size:11px;color:#aaa;'>"
-            + "This is an automated hourly report.</p>");
+            + "This is an automated crypto signals report.</p>");
         sb.append("</body></html>");
         return sb.toString();
     }

@@ -194,7 +194,7 @@ public class HourlyRsiAlertJob {
             try {
                 bars4h = priceDataService.fetchOHLC(symbol, INTERVAL_4H, RANGE_3MO);
                 Thread.sleep(700);
-                barsDay = priceDataService.fetchOHLC(symbol, INTERVAL_1D, RANGE_10D);
+                barsDay = priceDataService.fetchOHLC(symbol, INTERVAL_1D, RANGE_3MO);
                 Thread.sleep(700);
 
                 fourHour = buildSnapshot("4-Hour", bars4h, rsiPeriod, maPeriod, lookback);

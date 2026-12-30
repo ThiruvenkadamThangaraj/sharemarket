@@ -2,6 +2,7 @@ package com.sharemarket.crypto.scheduler;
 
 import com.sharemarket.crypto.config.CryptoFrameworkProperties;
 import com.sharemarket.crypto.model.CoinSignalResponse;
+import com.sharemarket.crypto.service.CryptoEmailReportService;
 import com.sharemarket.crypto.service.CryptoSignalAnalyzerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,7 +11,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * Runs configured crypto analysis and does not send email reports.
+ * Runs configured crypto analysis and sends the email report.
  */
 @Slf4j
 @Component
@@ -18,6 +19,7 @@ import java.util.List;
 public class CryptoReportScheduler {
 
     private final CryptoSignalAnalyzerService analyzerService;
+    private final CryptoEmailReportService    emailReportService;
     private final CryptoFrameworkProperties   frameworkProperties;
 
     public void runHourlyReport() {
@@ -30,7 +32,7 @@ public class CryptoReportScheduler {
             log.info("Analyzing {} symbols…", symbols.size());
 
             List<CoinSignalResponse> rows = analyzerService.analyze(symbols);
-            log.info("Crypto report generated for {} symbols — email sending is disabled", rows.size());
+            emailReportService.sendReport(null, rows);
 
         } catch (Exception e) {
             log.error("Crypto report scheduler failed: {}", e.getMessage(), e);
